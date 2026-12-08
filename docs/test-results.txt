@@ -1,0 +1,27 @@
+SENTINEL AI verification report
+Run date: 2026-12-07
+
+Frontend production build
+- Command: npm run build (from frontend/)
+- Result: PASS, Vite 6.4.6
+- Output: main JS 264.36 kB (84.00 kB gzip); lazy chart JS 409.78 kB (112.37 kB gzip); CSS 36.90 kB (9.27 kB gzip).
+- Build completed without chunk-size warnings.
+
+Backend workflow test
+- Command: python -m pytest -q tests (from backend/)
+- Result: 1 passed.
+- Two dependency deprecation warnings were emitted by the installed AnyIO/pytest and Starlette/httpx integration.
+- The workflow test exercises unauthenticated access, registration/login, upload and detection, dashboard, incident update, assistant, explicit response approval, PDF/CSV reports, local intel, synthetic evaluation, settings, WebSocket, invalid upload, and confirmed reset.
+
+Browser smoke test
+- Ran Vite and FastAPI on separate local ports with a temporary isolated SQLite database; the existing application/API data was not used for demo writes.
+- Registered and authenticated a local demo analyst; uploaded backend/datasets/demo_logs.csv.
+- Upload succeeded: 36 stored events, 29 suspected alerts, 6 critical alerts, and 7 active incidents.
+- Confirmed all 11 page routes render and Threat Detection shows expandable evidence rows.
+- No browser page errors were present after resolving a missing severity-color constant found during the route pass.
+- Captured screenshots in screenshots/command-center.png and screenshots/threat-detection.png.
+
+Scope and limitations
+- This is a focused integration and browser smoke pass, not exhaustive manual testing of every control, browser, viewport, or production deployment.
+- The backend test reports 1 workflow test; no claim is made that every backend edge case is covered.
+- ML metrics in evaluation.txt are synthetic-only and are not evidence of real-world detection accuracy.
